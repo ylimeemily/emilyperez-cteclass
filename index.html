@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Don't Get Aunty'd</title>
+  <title>Don't Get Fin the Cupcake</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -483,7 +483,7 @@
  
   <header>
     <div class="badge">🃏 Card Game</div>
-    <h1>Don't Get Aunty'd</h1>
+    <h1>Don't Get Finn'd</h1>
     <p class="subtitle">By Emily Perez &nbsp;·&nbsp; Period 7</p>
     <div class="meta-chips">
       <div class="chip"><strong>Platform</strong>Physical Card Game</div>
@@ -507,7 +507,7 @@
  
     <section class="card" id="overview">
       <h2><span class="sn">01</span> Game Overview</h2>
-      <p>Don't Get Aunty'd is a card game where you must avoid ending up with the dreaded Aunty Card. Each player is dealt 7 cards and must ask another player for a card they need to make a pair. Pairs are announced out loud to keep everyone honest! Players keep making pairs until one unlucky person is left holding only the Aunty Card — and they lose.</p>
+      <p>Don't Get Finn'd is a card game where you must avoid ending up with the dreaded Finn Card. Each player is dealt 7 cards and must ask another player for a card they need to make a pair. Pairs are announced out loud to keep everyone honest! Players keep making pairs until one unlucky person is left holding only the Finn Card — and they lose.</p>
       <div class="igrid">
         <div class="ibox"><div class="lbl">Game Type</div><div class="val">Card Game</div></div>
         <div class="ibox"><div class="lbl">Platform</div><div class="val">Physical</div></div>
@@ -515,17 +515,17 @@
         <div class="ibox"><div class="lbl">Engine / Tools</div><div class="val">Physical Cards</div></div>
       </div>
       <div class="img-wrap">
-        <img src="Image.jpg" alt="Don't Get Aunty'd concept art"
+        <img src="Image.jpg" alt="Don't Get Finn'd concept art"
              onerror="this.outerHTML='<div class=\'img-ph\'>🎨 Place Image.jpg in the same folder to show your concept art here!</div>'">
       </div>
     </section>
  
     <section class="card" id="goal">
       <h2><span class="sn">02</span> Game Goal</h2>
-      <p>The goal is to get rid of all your cards by making pairs — without getting stuck with the Aunty Card at the end!</p>
+      <p>The goal is to get rid of all your cards by making pairs — without getting stuck with the Finn Card at the end!</p>
       <div class="ggrid">
-        <div class="gbox win"><div class="glbl">✓ Win Condition</div><div class="gval">Make all your pairs and empty your hand before you receive the Aunty Card.</div></div>
-        <div class="gbox lose"><div class="glbl">✗ Lose Condition</div><div class="gval">Be the last player holding a single card — and it's the Aunty Card.</div></div>
+        <div class="gbox win"><div class="glbl">✓ Win Condition</div><div class="gval">Make all your pairs and empty your hand before you receive the Finn Card.</div></div>
+        <div class="gbox lose"><div class="glbl">✗ Lose Condition</div><div class="gval">Be the last player holding a single card — and it's the Finn Card.</div></div>
       </div>
     </section>
  
@@ -545,7 +545,7 @@
       <ul style="color:#243816;margin:8px 0 20px 22px;line-height:2.2;font-weight:600;">
         <li>Discard any matching pair (announce it!)</li>
         <li>Grab one card from the player to your left</li>
-        <li>Repeat until someone is left with only the Aunty Card</li>
+        <li>Repeat until someone is left with only the Finn Card</li>
       </ul>
       <p style="margin-bottom:8px;"><strong>Variables:</strong></p>
       <table class="vtable">
@@ -553,7 +553,7 @@
         <tbody>
           <tr><td>numCards</td><td>8</td><td>Total cards in a player's hand</td></tr>
           <tr><td>pairsScore</td><td>0</td><td>How many pairs the player has laid down</td></tr>
-          <tr><td>hasAunty</td><td>false</td><td>Whether the player holds the Aunty Card</td></tr>
+          <tr><td>hasFinn</td><td>false</td><td>Whether the player holds the Finn Card</td></tr>
           <tr><td>timeRemaining</td><td>∞ (no timer)</td><td>Game plays until a winner emerges</td></tr>
         </tbody>
       </table>
@@ -561,8 +561,8 @@
       <ul class="rlist">
         <li><span class="ifw">If</span> the player puts down a pair → <span class="thw">subtract 2 from numCards</span></li>
         <li><span class="ifw">If</span> the player draws a card → <span class="thw">add 1 to numCards</span></li>
-        <li><span class="ifw">If</span> the player holds the Aunty Card → <span class="thw">hasAunty = true (at risk!)</span></li>
-        <li><span class="ifw">If</span> last card is the Aunty Card → <span class="thw">game ends — that player loses</span></li>
+        <li><span class="ifw">If</span> the player holds the Finn Card → <span class="thw">hasFinn = true (at risk!)</span></li>
+        <li><span class="ifw">If</span> last card is the Finn Card → <span class="thw">game ends — that player loses</span></li>
         <li><span class="ifw">If</span> the player has no cards left → <span class="thw">that player wins!</span></li>
       </ul>
     </section>
@@ -575,7 +575,7 @@
         <li>If drawing: add the new card to hand, update numCards</li>
         <li>If discarding a pair: lay it face-up, announce it, subtract 2 from numCards</li>
         <li>Check if any player's hand is now empty → they win!</li>
-        <li>Check if any player holds only the Aunty Card → game over, they lose</li>
+        <li>Check if any player holds only the Finn Card → game over, they lose</li>
         <li>Pass the turn to the next player (clockwise)</li>
         <li>Repeat until win or lose condition is met</li>
       </ol>
@@ -588,7 +588,7 @@
         <div class="plbl">⚠ Problem Found</div>
         <p>Players said the game was too easy — rounds ended very quickly and there wasn't enough tension.</p>
         <div class="flbl">✓ Changes Made</div>
-        <p>Added more cards to each player's starting hand to increase the number of turns and make avoiding the Aunty Card more challenging.</p>
+        <p>Added more cards to each player's starting hand to increase the number of turns and make avoiding the Finn Card more challenging.</p>
       </div>
     </section>
  
@@ -598,7 +598,7 @@
       <div class="fc">
         <div class="fb se">🌿 Start Game</div>
         <div class="fa">↓</div>
-        <div class="fb">Set numCards = 8, pairsScore = 0, hasAunty = false</div>
+        <div class="fb">Set numCards = 8, pairsScore = 0, hasFinn = false</div>
         <div class="fa">↓</div>
         <div class="fb dec">Does the player have a pair to put down?</div>
         <div class="fa">↓</div>
@@ -607,7 +607,7 @@
           <div class="fbi"><div class="fbl">No</div><div class="fb">Draw 1 card from left — numCards + 1</div></div>
         </div>
         <div class="fa">↓</div>
-        <div class="fb dec">Is hasAunty = true AND numCards = 1?</div>
+        <div class="fb dec">Is hasFinn = true AND numCards = 1?</div>
         <div class="fa">↓</div>
         <div class="fbranch">
           <div class="fbi"><div class="fbl">Yes</div><div class="fb le">😱 Game Over — You Lost!</div></div>
@@ -626,7 +626,7 @@
     <section class="card" id="reflection">
       <h2><span class="sn">08</span> Designer Reflection</h2>
       <p>The hardest part was making the game balanced. At first the rounds ended too fast, and playtesting helped me figure out the right number of starting cards to keep things tense and fun.</p>
-      <p>My game uses core logic concepts like variables (numCards, hasAunty), if/then rules, and a repeating game loop — all of which are essential to how the game plays out each round.</p>
+      <p>My game uses core logic concepts like variables (numCards, hasFinn), if/then rules, and a repeating game loop — all of which are essential to how the game plays out each round.</p>
     </section>
  
   </main>
@@ -660,7 +660,7 @@
  
     const img = document.createElement('img');
     img.src = 'Image.jpg';
-    img.alt = 'Aunty Cupcake — avoid this!';
+    img.alt = 'Finn Cupcake — avoid this!';
     img.draggable = false;
     el.appendChild(img);
  
