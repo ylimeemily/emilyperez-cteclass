@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Don't Get Aunty'd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gd: #1e4010;
+      --gm: #3a7020;
+      --gl: #5aaa30;
+      --gp: #90d050;
+      --ya: #f9e04b;
+      --pk: #ff6b9d;
+      --card: rgba(246,255,238,0.93);
+      --td: #152808;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--td);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #3a6fa8;
+    }
+ 
+    /* ═══════════════════════
+       FIXED BACKGROUND
+    ═══════════════════════ */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #bg::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg,
+        #1a3a60 0%,
+        #2d6e9e 18%,
+        #4a98c8 38%,
+        #7ec8e8 58%,
+        #a8e0b8 78%,
+        #c8f0a0 100%
+      );
+    }
+ 
+    /* Stars */
+    .st {
+      position:absolute;
+      background:white;
+      border-radius:50%;
+      animation: twk 3s ease-in-out infinite alternate;
+    }
+    @keyframes twk { from{opacity:.2} to{opacity:.95} }
+ 
+    /* Clouds */
+    .cl {
+      position:absolute;
+      background:white;
+      border-radius:60px;
+      opacity:.92;
+      animation: drift linear infinite;
+    }
+    .cl::before,.cl::after{content:'';position:absolute;background:white;border-radius:50%;}
+    .cl.a{width:140px;height:48px;top:7%;left:-170px;animation-duration:42s;}
+    .cl.a::before{width:70px;height:70px;top:-38px;left:18px;}
+    .cl.a::after{width:50px;height:50px;top:-25px;left:70px;}
+    .cl.b{width:100px;height:34px;top:15%;left:-125px;animation-duration:58s;animation-delay:-24s;}
+    .cl.b::before{width:50px;height:50px;top:-26px;left:12px;}
+    .cl.b::after{width:36px;height:36px;top:-17px;left:52px;}
+    .cl.c{width:170px;height:54px;top:5%;left:-200px;animation-duration:50s;animation-delay:-14s;}
+    .cl.c::before{width:84px;height:84px;top:-44px;left:22px;}
+    .cl.c::after{width:60px;height:60px;top:-30px;left:84px;}
+    .cl.d{width:115px;height:38px;top:22%;left:-145px;animation-duration:65s;animation-delay:-38s;}
+    .cl.d::before{width:58px;height:58px;top:-30px;left:14px;}
+    .cl.d::after{width:42px;height:42px;top:-20px;left:58px;}
+    @keyframes drift{from{transform:translateX(0)}to{transform:translateX(112vw)}}
+ 
+    /* ═══════════════════════
+       FLOATING CUPCAKES
+    ═══════════════════════ */
+    .floatie {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.28));
+    }
+    .floatie img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .warn-tag {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e83030;
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      white-space: nowrap;
+      animation: wpulse 2s ease-in-out infinite;
+    }
+    @keyframes wpulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+ 
+    /* ═══════════════════════
+       PAGE
+    ═══════════════════════ */
+    .page-wrap { position:relative; z-index:10; }
+ 
+    header {
+      padding: 72px 20px 56px;
+      text-align: center;
+    }
+    .badge {
+      display:inline-block;
+      background:var(--gd);
+      color:var(--gp);
+      font-family:'Fredoka One',cursive;
+      font-size:13px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      padding:5px 20px;
+      border-radius:30px;
+      margin-bottom:18px;
+      border:2.5px solid var(--gp);
+    }
+    header h1 {
+      font-family:'Fredoka One',cursive;
+      font-size:clamp(2.5rem,8vw,5.5rem);
+      color:#fff;
+      text-shadow:4px 4px 0 var(--gd),-2px -2px 0 var(--gd),2px -2px 0 var(--gd),-2px 2px 0 var(--gd),0 8px 24px rgba(0,0,0,.35);
+      line-height:1.05;
+      margin-bottom:14px;
+    }
+    .subtitle {
+      font-size:1.05rem;
+      color:var(--gd);
+      font-weight:800;
+      background:rgba(255,255,255,.82);
+      display:inline-block;
+      padding:5px 18px;
+      border-radius:20px;
+      margin-bottom:28px;
+    }
+    .meta-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;}
+    .chip{background:rgba(255,255,255,.88);border:2.5px solid var(--gm);border-radius:14px;padding:8px 20px;font-size:.85rem;font-weight:800;color:var(--gd);}
+    .chip strong{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:1px;color:var(--gm);margin-bottom:2px;}
+ 
+    nav {
+      background:var(--gd);
+      padding:0 20px;
+      display:flex;gap:0;overflow-x:auto;
+      position:sticky;top:0;z-index:100;
+      box-shadow:0 4px 16px rgba(0,0,0,.4);
+      border-bottom:3px solid var(--gm);
+    }
+    nav a{color:var(--gp);text-decoration:none;padding:14px 16px;font-size:.82rem;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;font-family:'Fredoka One',cursive;letter-spacing:.5px;}
+    nav a:hover{color:var(--ya);border-bottom-color:var(--ya);}
+ 
+    main{max-width:880px;margin:0 auto;padding:40px 20px 130px;}
+ 
+    .card{background:var(--card);border:3px solid var(--gm);border-radius:22px;padding:32px 36px;margin-bottom:28px;box-shadow:0 8px 32px rgba(30,64,16,.18),5px 5px 0 var(--gm);backdrop-filter:blur(8px);}
+    .card h2{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--gd);margin-bottom:20px;padding-bottom:12px;border-bottom:2px dashed var(--gp);display:flex;align-items:center;gap:12px;}
+    .sn{background:var(--gd);color:var(--gp);font-family:'Fredoka One',cursive;font-size:.72rem;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+    .card p{color:#243816;margin-bottom:14px;font-size:1rem;line-height:1.8;}
+    .card p:last-child{margin-bottom:0;}
+ 
+    .igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-top:18px;}
+    .ibox{background:linear-gradient(135deg,#eefce8,#d0f0b0);border:2px solid var(--gp);border-radius:14px;padding:13px 15px;}
+    .ibox .lbl{font-size:.63rem;text-transform:uppercase;letter-spacing:1px;color:var(--gm);font-weight:800;margin-bottom:4px;}
+    .ibox .val{font-size:.93rem;color:var(--gd);font-weight:800;}
+ 
+    .img-wrap{margin-top:20px;border-radius:16px;overflow:hidden;border:3px solid var(--gp);}
+    .img-wrap img{width:100%;display:block;}
+    .img-ph{background:linear-gradient(135deg,#d0f0b0,#a8e880);padding:40px 20px;text-align:center;color:var(--gm);font-weight:700;}
+ 
+    .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+    .gbox{border-radius:14px;padding:16px 18px;}
+    .gbox.win{background:linear-gradient(135deg,#d4f9e0,#a0f0c0);border:2px solid #3ab870;}
+    .gbox.lose{background:linear-gradient(135deg,#fde8e8,#f8b8b8);border:2px solid #d86060;}
+    .glbl{font-size:.63rem;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:6px;}
+    .win .glbl{color:#1e6e3e;} .lose .glbl{color:#943030;}
+    .gval{font-weight:700;font-size:.9rem;color:var(--td);}
+ 
+    .clist{list-style:none;margin-top:10px;}
+    .clist li{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:2px dashed #b8e890;color:#243816;font-weight:600;}
+    .clist li:last-child{border-bottom:none;}
+    .kb{background:var(--gd);border-radius:8px;padding:4px 12px;font-size:.78rem;color:var(--ya);white-space:nowrap;font-family:'Fredoka One',cursive;flex-shrink:0;}
+ 
+    .vtable{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem;border-radius:14px;overflow:hidden;}
+    .vtable th{text-align:left;color:var(--gp);background:var(--gd);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:10px 14px;font-family:'Fredoka One',cursive;}
+    .vtable td{padding:10px 14px;color:#243816;border-bottom:1px solid #c8f0a0;font-weight:600;}
+    .vtable tr:last-child td{border-bottom:none;}
+    .vtable tr:nth-child(even) td{background:rgba(144,208,80,.12);}
+    .vtable td:first-child{color:var(--gd);font-family:monospace;font-weight:800;font-size:.9rem;}
+ 
+    .rlist{list-style:none;margin-top:14px;}
+    .rlist li{background:linear-gradient(90deg,#eefce8,rgba(238,252,232,0));border-left:4px solid var(--gm);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:8px;color:#243816;font-weight:600;font-size:.91rem;}
+    .ifw{color:var(--gd);font-weight:800;font-family:'Fredoka One',cursive;}
+    .thw{color:#0e7a40;font-weight:800;font-family:'Fredoka One',cursive;}
+ 
+    .lsteps{list-style:none;counter-reset:step;margin-top:14px;}
+    .lsteps li{counter-increment:step;display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px dashed #c0e8a0;color:#243816;font-weight:600;}
+    .lsteps li:last-child{border-bottom:none;}
+    .lsteps li::before{content:counter(step);background:var(--gd);color:var(--ya);font-family:'Fredoka One',cursive;font-size:.85rem;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+ 
+    .cblock{background:linear-gradient(135deg,#fdf6e3,#fbedc8);border:2px solid #e8c840;border-radius:14px;padding:18px 22px;margin-bottom:14px;}
+    .plbl{font-size:.63rem;text-transform:uppercase;letter-spacing:1px;color:#b04010;font-weight:800;margin-bottom:6px;}
+    .flbl{font-size:.63rem;text-transform:uppercase;letter-spacing:1px;color:#0e7a40;font-weight:800;margin-top:14px;margin-bottom:6px;}
+ 
+    .fc{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:20px;}
+    .fb{background:linear-gradient(135deg,#eefce8,#d0f0b0);border:2px solid var(--gm);border-radius:12px;padding:10px 24px;text-align:center;color:var(--gd);font-weight:700;font-size:.87rem;min-width:220px;max-width:340px;}
+    .fb.dec{background:linear-gradient(135deg,#fff8d4,#fce8a0);border-color:#c8a010;color:#6a4800;border-radius:30px;}
+    .fb.se{background:linear-gradient(135deg,#d4f9e0,#a0f0c0);border-color:#3ab870;color:#0e5e30;border-radius:30px;font-family:'Fredoka One',cursive;font-size:1rem;}
+    .fb.le{background:linear-gradient(135deg,#fde8e8,#f8b8b8);border-color:#d86060;color:#943030;border-radius:30px;font-family:'Fredoka One',cursive;font-size:1rem;}
+    .fa{color:var(--gm);font-size:1.4rem;line-height:1;padding:3px 0;}
+    .fbranch{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin:4px 0;}
+    .fbi{display:flex;flex-direction:column;align-items:center;gap:0;}
+    .fbl{font-size:.7rem;color:var(--gm);margin-bottom:3px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+ 
+    footer{text-align:center;padding:30px 20px;color:var(--gd);font-weight:700;font-size:.85rem;background:rgba(255,255,255,.65);border-top:3px dashed var(--gp);}
+ 
+    @media(max-width:600px){.ggrid{grid-template-columns:1fr;}.card{padding:22px 18px;}}
+  </style>
+</head>
+<body>
+ 
+<!-- ═══════════════════════════════════
+     ADVENTURE TIME BACKGROUND
+═══════════════════════════════════ -->
+<div id="bg">
+  <!-- Stars -->
+  <div class="st" style="width:3px;height:3px;top:2%;left:10%;animation-delay:.4s;"></div>
+  <div class="st" style="width:2px;height:2px;top:5%;left:26%;animation-delay:1.1s;"></div>
+  <div class="st" style="width:3px;height:3px;top:1%;left:52%;animation-delay:.7s;"></div>
+  <div class="st" style="width:2px;height:2px;top:4%;left:70%;animation-delay:1.8s;"></div>
+  <div class="st" style="width:3px;height:3px;top:1.5%;left:86%;animation-delay:.2s;"></div>
+  <div class="st" style="width:2px;height:2px;top:3%;left:40%;animation-delay:2.4s;"></div>
+ 
+  <!-- Clouds -->
+  <div class="cl a"></div>
+  <div class="cl b"></div>
+  <div class="cl c"></div>
+  <div class="cl d"></div>
+ 
+  <!-- THE FULL AT SCENE -->
+  <svg style="position:absolute;bottom:0;left:0;width:100%;height:82vh;"
+       viewBox="0 0 1400 580" preserveAspectRatio="xMidYMax meet"
+       xmlns="http://www.w3.org/2000/svg">
+ 
+    <!-- ── MOUNTAINS BACK (darkest blue) ── -->
+    <polygon points="0,430 130,170 250,370 390,100 520,290 660,60 780,240 920,90 1050,260 1190,50 1320,220 1400,140 1400,580 0,580" fill="#1e3560"/>
+    <!-- snow back -->
+    <polygon points="130,170 104,228 156,228" fill="#daeeff"/>
+    <polygon points="390,100 360,165 420,165" fill="#daeeff"/>
+    <polygon points="660,60 626,132 694,132" fill="#daeeff"/>
+    <polygon points="920,90 888,158 952,158" fill="#daeeff"/>
+    <polygon points="1190,50 1156,126 1224,126" fill="#daeeff"/>
+ 
+    <!-- ── MOUNTAINS MID ── -->
+    <polygon points="0,490 90,270 220,430 360,190 500,370 640,210 760,370 900,150 1030,320 1170,180 1310,340 1400,250 1400,580 0,580" fill="#2a4e8c"/>
+    <!-- snow mid -->
+    <polygon points="90,270 65,326 115,326" fill="#e8f6ff"/>
+    <polygon points="360,190 333,250 387,250" fill="#e8f6ff"/>
+    <polygon points="640,210 612,268 668,268" fill="#e8f6ff"/>
+    <polygon points="900,150 870,212 930,212" fill="#e8f6ff"/>
+    <polygon points="1170,180 1140,242 1200,242" fill="#e8f6ff"/>
+ 
+    <!-- ── MOUNTAINS FRONT (lighter) ── -->
+    <polygon points="0,545 110,340 240,475 380,260 520,440 660,290 790,450 930,300 1060,458 1200,320 1330,470 1400,360 1400,580 0,580" fill="#3e6ab0"/>
+    <!-- snow front -->
+    <polygon points="110,340 86,392 134,392" fill="#f2faff"/>
+    <polygon points="380,260 354,314 406,314" fill="#f2faff"/>
+    <polygon points="660,290 633,344 687,344" fill="#f2faff"/>
+    <polygon points="930,300 902,355 958,355" fill="#f2faff"/>
+    <polygon points="1200,320 1172,376 1228,376" fill="#f2faff"/>
+ 
+    <!-- ── GROUND ── -->
+    <ellipse cx="700" cy="578" rx="920" ry="75" fill="#2e6018"/>
+    <ellipse cx="700" cy="562" rx="940" ry="38" fill="#4a9828"/>
+    <ellipse cx="700" cy="554" rx="900" ry="16" fill="#62b832" opacity=".55"/>
+ 
+    <!-- ── TREES LEFT CLUSTER ── -->
+    <!-- Tree L1 -->
+    <rect x="22" y="418" width="20" height="148" rx="4" fill="#5a3010"/>
+    <ellipse cx="32" cy="408" rx="46" ry="56" fill="#162e06"/>
+    <ellipse cx="32" cy="384" rx="33" ry="40" fill="#264e10"/>
+    <ellipse cx="32" cy="362" rx="21" ry="28" fill="#3a7020"/>
+ 
+    <!-- Tree L2 (tallest) -->
+    <rect x="100" y="395" width="26" height="168" rx="5" fill="#4a2808"/>
+    <ellipse cx="113" cy="382" rx="62" ry="76" fill="#0c2204"/>
+    <ellipse cx="113" cy="350" rx="46" ry="56" fill="#1c4010"/>
+    <ellipse cx="113" cy="322" rx="30" ry="40" fill="#2e6018"/>
+    <ellipse cx="113" cy="298" rx="18" ry="26" fill="#40800e"/>
+ 
+    <!-- Tree L3 (small) -->
+    <rect x="198" y="440" width="16" height="128" rx="4" fill="#5a3010"/>
+    <ellipse cx="206" cy="431" rx="36" ry="44" fill="#1e4010"/>
+    <ellipse cx="206" cy="410" rx="24" ry="30" fill="#3a7020"/>
+ 
+    <!-- Spooky dead tree L -->
+    <rect x="300" y="388" width="13" height="184" rx="3" fill="#4e3e28"/>
+    <line x1="306" y1="430" x2="258" y2="390" stroke="#4e3e28" stroke-width="9" stroke-linecap="round"/>
+    <line x1="306" y1="452" x2="348" y2="412" stroke="#4e3e28" stroke-width="8" stroke-linecap="round"/>
+    <line x1="306" y1="472" x2="268" y2="452" stroke="#4e3e28" stroke-width="6" stroke-linecap="round"/>
+    <line x1="306" y1="490" x2="342" y2="472" stroke="#4e3e28" stroke-width="5" stroke-linecap="round"/>
+    <line x1="258" y1="390" x2="240" y2="372" stroke="#4e3e28" stroke-width="4" stroke-linecap="round"/>
+    <line x1="258" y1="390" x2="248" y2="366" stroke="#4e3e28" stroke-width="3" stroke-linecap="round"/>
+    <line x1="258" y1="390" x2="234" y2="382" stroke="#4e3e28" stroke-width="3" stroke-linecap="round"/>
+ 
+    <!-- ── SKELETON 1 (left, chilling) ── -->
+    <g transform="translate(252,528)">
+      <!-- skull -->
+      <ellipse cx="0" cy="-64" rx="14" ry="15" fill="#e0e0d0"/>
+      <rect x="-14" y="-55" width="28" height="8" rx="2" fill="#c8c8b8"/>
+      <ellipse cx="-5" cy="-68" rx="4" ry="4.5" fill="#222"/>
+      <ellipse cx="5" cy="-68" rx="4" ry="4.5" fill="#222"/>
+      <ellipse cx="0" cy="-62" rx="2.2" ry="1.8" fill="#b0b0a0"/>
+      <!-- teeth -->
+      <rect x="-8" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <rect x="-2.5" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <rect x="3.5" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <!-- spine -->
+      <rect x="-2.5" y="-47" width="5" height="30" rx="2" fill="#ccccc0"/>
+      <!-- ribs -->
+      <ellipse cx="0" cy="-29" rx="13" ry="15" fill="none" stroke="#ccccc0" stroke-width="3"/>
+      <line x1="0" y1="-44" x2="0" y2="-14" stroke="#ccccc0" stroke-width="3"/>
+      <line x1="-13" y1="-36" x2="13" y2="-36" stroke="#bcbcb0" stroke-width="2.5"/>
+      <line x1="-13" y1="-29" x2="13" y2="-29" stroke="#bcbcb0" stroke-width="2.5"/>
+      <line x1="-12" y1="-22" x2="12" y2="-22" stroke="#bcbcb0" stroke-width="2.5"/>
+      <!-- pelvis -->
+      <ellipse cx="0" cy="-11" rx="11" ry="5" fill="#ccccc0"/>
+      <!-- legs -->
+      <line x1="-5" y1="-9" x2="-9" y2="20" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="5" y1="-9" x2="9" y2="20" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="-9" cy="20" r="3.5" fill="#b8b8a8"/>
+      <circle cx="9" cy="20" r="3.5" fill="#b8b8a8"/>
+      <line x1="-9" y1="20" x2="-7" y2="48" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="9" y1="20" x2="11" y2="48" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-6" cy="49" rx="7" ry="3.5" fill="#bcbcac"/>
+      <ellipse cx="12" cy="49" rx="7" ry="3.5" fill="#bcbcac"/>
+      <!-- arms waving -->
+      <line x1="-11" y1="-40" x2="-32" y2="-22" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="11" y1="-40" x2="28" y2="-20" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="-32" y1="-22" x2="-44" y2="-8" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="28" y1="-20" x2="40" y2="-6" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <!-- fingers -->
+      <line x1="-44" y1="-8" x2="-52" y2="-2" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="-44" y1="-8" x2="-50" y2="3" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="-44" y1="-8" x2="-40" y2="3" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="40" y1="-6" x2="48" y2="-1" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="40" y1="-6" x2="46" y2="4" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="40" y1="-6" x2="36" y2="4" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+ 
+    <!-- ── CENTER-RIGHT TREE CLUSTER ── -->
+    <rect x="760" y="402" width="30" height="172" rx="5" fill="#4a2808"/>
+    <ellipse cx="775" cy="388" rx="68" ry="82" fill="#0c2204"/>
+    <ellipse cx="775" cy="354" rx="50" ry="62" fill="#1c4010"/>
+    <ellipse cx="775" cy="326" rx="34" ry="44" fill="#2e6018"/>
+    <ellipse cx="775" cy="302" rx="22" ry="30" fill="#40800e"/>
+ 
+    <rect x="870" y="428" width="22" height="150" rx="4" fill="#5a3010"/>
+    <ellipse cx="881" cy="418" rx="48" ry="58" fill="#162e06"/>
+    <ellipse cx="881" cy="393" rx="34" ry="42" fill="#2a5810"/>
+    <ellipse cx="881" cy="372" rx="22" ry="28" fill="#4a8820"/>
+ 
+    <!-- Spooky dead tree R -->
+    <rect x="966" y="392" width="14" height="178" rx="3" fill="#4e3e28"/>
+    <line x1="973" y1="436" x2="926" y2="396" stroke="#4e3e28" stroke-width="9" stroke-linecap="round"/>
+    <line x1="973" y1="458" x2="1014" y2="418" stroke="#4e3e28" stroke-width="7" stroke-linecap="round"/>
+    <line x1="973" y1="476" x2="936" y2="456" stroke="#4e3e28" stroke-width="6" stroke-linecap="round"/>
+    <line x1="926" y1="396" x2="906" y2="378" stroke="#4e3e28" stroke-width="4" stroke-linecap="round"/>
+    <line x1="926" y1="396" x2="914" y2="370" stroke="#4e3e28" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="926" y1="396" x2="900" y2="388" stroke="#4e3e28" stroke-width="3" stroke-linecap="round"/>
+ 
+    <!-- ── SKELETON 2 (right, arms raised SPOOKY) ── -->
+    <g transform="translate(1058,533)">
+      <ellipse cx="0" cy="-64" rx="14" ry="15" fill="#e0e0d0"/>
+      <rect x="-14" y="-55" width="28" height="8" rx="2" fill="#c8c8b8"/>
+      <ellipse cx="-5" cy="-68" rx="4" ry="4.5" fill="#111"/>
+      <ellipse cx="5" cy="-68" rx="4" ry="4.5" fill="#111"/>
+      <ellipse cx="0" cy="-62" rx="2.2" ry="1.8" fill="#b0b0a0"/>
+      <rect x="-8" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <rect x="-2.5" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <rect x="3.5" y="-54" width="4.5" height="5" rx="1" fill="white"/>
+      <rect x="-2.5" y="-47" width="5" height="30" rx="2" fill="#ccccc0"/>
+      <ellipse cx="0" cy="-29" rx="13" ry="15" fill="none" stroke="#ccccc0" stroke-width="3"/>
+      <line x1="0" y1="-44" x2="0" y2="-14" stroke="#ccccc0" stroke-width="3"/>
+      <line x1="-13" y1="-36" x2="13" y2="-36" stroke="#bcbcb0" stroke-width="2.5"/>
+      <line x1="-13" y1="-29" x2="13" y2="-29" stroke="#bcbcb0" stroke-width="2.5"/>
+      <line x1="-12" y1="-22" x2="12" y2="-22" stroke="#bcbcb0" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-11" rx="11" ry="5" fill="#ccccc0"/>
+      <line x1="-5" y1="-9" x2="-9" y2="20" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="5" y1="-9" x2="9" y2="20" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="-9" cy="20" r="3.5" fill="#b8b8a8"/>
+      <circle cx="9" cy="20" r="3.5" fill="#b8b8a8"/>
+      <line x1="-9" y1="20" x2="-7" y2="48" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="9" y1="20" x2="11" y2="48" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-6" cy="49" rx="7" ry="3.5" fill="#bcbcac"/>
+      <ellipse cx="12" cy="49" rx="7" ry="3.5" fill="#bcbcac"/>
+      <!-- arms raised HIGH spooky -->
+      <line x1="-11" y1="-40" x2="-36" y2="-65" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="11" y1="-40" x2="36" y2="-65" stroke="#ccccc0" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="-36" y1="-65" x2="-48" y2="-82" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="36" y1="-65" x2="48" y2="-82" stroke="#ccccc0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="-48" y1="-82" x2="-58" y2="-92" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="-48" y1="-82" x2="-54" y2="-94" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="-48" y1="-82" x2="-44" y2="-94" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="48" y1="-82" x2="58" y2="-92" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="48" y1="-82" x2="54" y2="-94" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="48" y1="-82" x2="44" y2="-94" stroke="#bcbcb0" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+ 
+    <!-- ── FAR RIGHT TREES ── -->
+    <rect x="1140" y="422" width="24" height="156" rx="4" fill="#4a2808"/>
+    <ellipse cx="1152" cy="410" rx="54" ry="65" fill="#0c2204"/>
+    <ellipse cx="1152" cy="384" rx="38" ry="48" fill="#1e4810"/>
+    <ellipse cx="1152" cy="362" rx="25" ry="32" fill="#3a7820"/>
+ 
+    <rect x="1248" y="438" width="19" height="140" rx="4" fill="#5a3010"/>
+    <ellipse cx="1257" cy="428" rx="44" ry="53" fill="#162e06"/>
+    <ellipse cx="1257" cy="406" rx="30" ry="38" fill="#2e6018"/>
+    <ellipse cx="1257" cy="387" rx="19" ry="25" fill="#4a8820"/>
+ 
+    <rect x="1340" y="432" width="22" height="148" rx="4" fill="#4a2808"/>
+    <ellipse cx="1351" cy="420" rx="50" ry="60" fill="#0c2204"/>
+    <ellipse cx="1351" cy="397" rx="35" ry="44" fill="#1e4810"/>
+    <ellipse cx="1351" cy="376" rx="22" ry="30" fill="#3a7820"/>
+ 
+    <!-- ── SKELETON 3 (small, peeking behind tree) ── -->
+    <g transform="translate(710,540)">
+      <ellipse cx="0" cy="-38" rx="10" ry="11" fill="#e0e0d0"/>
+      <ellipse cx="-3" cy="-41" rx="3" ry="3.5" fill="#222"/>
+      <ellipse cx="3" cy="-41" rx="3" ry="3.5" fill="#222"/>
+      <rect x="-5" y="-34" width="3.5" height="4" rx="1" fill="white"/>
+      <rect x="-1" y="-34" width="3.5" height="4" rx="1" fill="white"/>
+      <rect x="3" y="-34" width="3.5" height="4" rx="1" fill="white"/>
+      <!-- just the peeking arm and skull, rest hidden by tree -->
+      <line x1="8" y1="-28" x2="24" y2="-16" stroke="#ccccc0" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="24" y1="-16" x2="34" y2="-6" stroke="#ccccc0" stroke-width="3" stroke-linecap="round"/>
+    </g>
+ 
+    <!-- Bushes ground level -->
+    <ellipse cx="175" cy="568" rx="52" ry="22" fill="#2e6018"/>
+    <ellipse cx="460" cy="572" rx="58" ry="20" fill="#3a7020"/>
+    <ellipse cx="650" cy="566" rx="68" ry="24" fill="#4a9028"/>
+    <ellipse cx="1045" cy="570" rx="54" ry="21" fill="#2e6018"/>
+    <ellipse cx="1218" cy="574" rx="46" ry="18" fill="#3a7020"/>
+ 
+    <!-- Mushrooms (AT detail) -->
+    <rect x="395" y="556" width="7" height="18" rx="2" fill="#c89868"/>
+    <ellipse cx="399" cy="556" rx="15" ry="9" fill="#d84040"/>
+    <circle cx="394" cy="553" r="2" fill="white" opacity=".85"/>
+    <circle cx="402" cy="551" r="1.5" fill="white" opacity=".85"/>
+    <rect x="746" y="558" width="6" height="15" rx="2" fill="#c89868"/>
+    <ellipse cx="749" cy="558" rx="13" ry="8" fill="#d86840"/>
+    <circle cx="745" cy="555" r="1.5" fill="white" opacity=".85"/>
+    <!-- Small flowers -->
+    <circle cx="520" cy="565" r="5" fill="#f9e04b"/>
+    <circle cx="838" cy="563" r="5" fill="#ff6b9d"/>
+    <circle cx="1128" cy="567" r="4" fill="#f9e04b"/>
+  </svg>
+</div>
+ 
+<!-- ═══════════════════════════════════
+     PAGE CONTENT
+═══════════════════════════════════ -->
+<div class="page-wrap">
+ 
+  <header>
+    <div class="badge">🃏 Card Game</div>
+    <h1>Don't Get Aunty'd</h1>
+    <p class="subtitle">By Emily Perez &nbsp;·&nbsp; Period 7</p>
+    <div class="meta-chips">
+      <div class="chip"><strong>Platform</strong>Physical Card Game</div>
+      <div class="chip"><strong>Genre</strong>Card Game</div>
+      <div class="chip"><strong>Audience</strong>Ages 13+</div>
+    </div>
+  </header>
+ 
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#goal">Goal</a>
+    <a href="#controls">Controls</a>
+    <a href="#mechanics">Mechanics</a>
+    <a href="#loop">Game Loop</a>
+    <a href="#playtesting">Playtesting</a>
+    <a href="#flowchart">Flowchart</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+ 
+  <main>
+ 
+    <section class="card" id="overview">
+      <h2><span class="sn">01</span> Game Overview</h2>
+      <p>Don't Get Aunty'd is a card game where you must avoid ending up with the dreaded Aunty Card. Each player is dealt 7 cards and must ask another player for a card they need to make a pair. Pairs are announced out loud to keep everyone honest! Players keep making pairs until one unlucky person is left holding only the Aunty Card — and they lose.</p>
+      <div class="igrid">
+        <div class="ibox"><div class="lbl">Game Type</div><div class="val">Card Game</div></div>
+        <div class="ibox"><div class="lbl">Platform</div><div class="val">Physical</div></div>
+        <div class="ibox"><div class="lbl">Target Audience</div><div class="val">Ages 13 and up</div></div>
+        <div class="ibox"><div class="lbl">Engine / Tools</div><div class="val">Physical Cards</div></div>
+      </div>
+      <div class="img-wrap">
+        <img src="Image.jpg" alt="Don't Get Aunty'd concept art"
+             onerror="this.outerHTML='<div class=\'img-ph\'>🎨 Place Image.jpg in the same folder to show your concept art here!</div>'">
+      </div>
+    </section>
+ 
+    <section class="card" id="goal">
+      <h2><span class="sn">02</span> Game Goal</h2>
+      <p>The goal is to get rid of all your cards by making pairs — without getting stuck with the Aunty Card at the end!</p>
+      <div class="ggrid">
+        <div class="gbox win"><div class="glbl">✓ Win Condition</div><div class="gval">Make all your pairs and empty your hand before you receive the Aunty Card.</div></div>
+        <div class="gbox lose"><div class="glbl">✗ Lose Condition</div><div class="gval">Be the last player holding a single card — and it's the Aunty Card.</div></div>
+      </div>
+    </section>
+ 
+    <section class="card" id="controls">
+      <h2><span class="sn">03</span> Player Controls</h2>
+      <ul class="clist">
+        <li><span class="kb">← Draw</span> Grab exactly ONE card from the player to your left.</li>
+        <li><span class="kb">↓ Discard</span> Place your matched pair face-up and recite the pair's match out loud.</li>
+        <li><span class="kb">🗣 Announce</span> Call out "Pair!" whenever you put one down so everyone can verify.</li>
+      </ul>
+    </section>
+ 
+    <section class="card" id="mechanics">
+      <h2><span class="sn">04</span> Game Mechanics &amp; Logic</h2>
+      <p>Players take turns grabbing one card at a time from the person to their left. Every completed pair is laid down immediately and announced aloud.</p>
+      <p><strong>Main Actions:</strong></p>
+      <ul style="color:#243816;margin:8px 0 20px 22px;line-height:2.2;font-weight:600;">
+        <li>Discard any matching pair (announce it!)</li>
+        <li>Grab one card from the player to your left</li>
+        <li>Repeat until someone is left with only the Aunty Card</li>
+      </ul>
+      <p style="margin-bottom:8px;"><strong>Variables:</strong></p>
+      <table class="vtable">
+        <thead><tr><th>Variable</th><th>Starting Value</th><th>What It Tracks</th></tr></thead>
+        <tbody>
+          <tr><td>numCards</td><td>8</td><td>Total cards in a player's hand</td></tr>
+          <tr><td>pairsScore</td><td>0</td><td>How many pairs the player has laid down</td></tr>
+          <tr><td>hasAunty</td><td>false</td><td>Whether the player holds the Aunty Card</td></tr>
+          <tr><td>timeRemaining</td><td>∞ (no timer)</td><td>Game plays until a winner emerges</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:24px;margin-bottom:8px;"><strong>If / Then Rules:</strong></p>
+      <ul class="rlist">
+        <li><span class="ifw">If</span> the player puts down a pair → <span class="thw">subtract 2 from numCards</span></li>
+        <li><span class="ifw">If</span> the player draws a card → <span class="thw">add 1 to numCards</span></li>
+        <li><span class="ifw">If</span> the player holds the Aunty Card → <span class="thw">hasAunty = true (at risk!)</span></li>
+        <li><span class="ifw">If</span> last card is the Aunty Card → <span class="thw">game ends — that player loses</span></li>
+        <li><span class="ifw">If</span> the player has no cards left → <span class="thw">that player wins!</span></li>
+      </ul>
+    </section>
+ 
+    <section class="card" id="loop">
+      <h2><span class="sn">05</span> Game Loop</h2>
+      <p>These steps repeat every turn until the game ends:</p>
+      <ol class="lsteps">
+        <li>Check for player action — did they draw a card or put down a pair?</li>
+        <li>If drawing: add the new card to hand, update numCards</li>
+        <li>If discarding a pair: lay it face-up, announce it, subtract 2 from numCards</li>
+        <li>Check if any player's hand is now empty → they win!</li>
+        <li>Check if any player holds only the Aunty Card → game over, they lose</li>
+        <li>Pass the turn to the next player (clockwise)</li>
+        <li>Repeat until win or lose condition is met</li>
+      </ol>
+    </section>
+ 
+    <section class="card" id="playtesting">
+      <h2><span class="sn">06</span> Playtesting &amp; Changes</h2>
+      <p>Changes made after testing the game with real players:</p>
+      <div class="cblock">
+        <div class="plbl">⚠ Problem Found</div>
+        <p>Players said the game was too easy — rounds ended very quickly and there wasn't enough tension.</p>
+        <div class="flbl">✓ Changes Made</div>
+        <p>Added more cards to each player's starting hand to increase the number of turns and make avoiding the Aunty Card more challenging.</p>
+      </div>
+    </section>
+ 
+    <section class="card" id="flowchart">
+      <h2><span class="sn">07</span> Logic Flowchart</h2>
+      <p>This diagram shows how the game flows from start to finish:</p>
+      <div class="fc">
+        <div class="fb se">🌿 Start Game</div>
+        <div class="fa">↓</div>
+        <div class="fb">Set numCards = 8, pairsScore = 0, hasAunty = false</div>
+        <div class="fa">↓</div>
+        <div class="fb dec">Does the player have a pair to put down?</div>
+        <div class="fa">↓</div>
+        <div class="fbranch">
+          <div class="fbi"><div class="fbl">Yes</div><div class="fb">Discard pair — numCards − 2, pairsScore + 1</div></div>
+          <div class="fbi"><div class="fbl">No</div><div class="fb">Draw 1 card from left — numCards + 1</div></div>
+        </div>
+        <div class="fa">↓</div>
+        <div class="fb dec">Is hasAunty = true AND numCards = 1?</div>
+        <div class="fa">↓</div>
+        <div class="fbranch">
+          <div class="fbi"><div class="fbl">Yes</div><div class="fb le">😱 Game Over — You Lost!</div></div>
+          <div class="fbi"><div class="fbl">No</div><div class="fb">Continue → next player's turn ↑</div></div>
+        </div>
+        <div class="fa">↓</div>
+        <div class="fb dec">Did a player empty their hand?</div>
+        <div class="fa">↓</div>
+        <div class="fbranch">
+          <div class="fbi"><div class="fbl">Yes</div><div class="fb se">🎉 You Win!</div></div>
+          <div class="fbi"><div class="fbl">No</div><div class="fb">Keep playing ↑</div></div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="card" id="reflection">
+      <h2><span class="sn">08</span> Designer Reflection</h2>
+      <p>The hardest part was making the game balanced. At first the rounds ended too fast, and playtesting helped me figure out the right number of starting cards to keep things tense and fun.</p>
+      <p>My game uses core logic concepts like variables (numCards, hasAunty), if/then rules, and a repeating game loop — all of which are essential to how the game plays out each round.</p>
+    </section>
+ 
+  </main>
+ 
+  <footer>
+    <p>🌲 Created by Emily Perez Nungaray &nbsp;·&nbsp; Game Design &amp; Programming &nbsp;·&nbsp; 2026 💀</p>
+  </footer>
+</div>
+ 
+<!-- ═══════════════════════════════════
+     FLOATING CUPCAKES — Image.jpg
+     5 instances, each drifts on its own
+     independent sine-wave path across
+     the whole viewport at all times
+═══════════════════════════════════ -->
+<script>
+(function(){
+  // Config: [size px, base X% of viewport, base Y% of viewport, x-amplitude, y-amplitude, x-freq, y-freq, x-phase, y-phase, rotation amplitude]
+  const configs = [
+    { sz:82,  bx:6,  by:12, ax:90,  ay:55, fx:0.00028, fy:0.00038, px:0,    py:1.2, ra:12, warn:false },
+    { sz:68,  bx:82, by:8,  ax:80,  ay:70, fx:0.00035, fy:0.00025, px:1.1,  py:0.4, ra:9,  warn:false },
+    { sz:100, bx:44, by:18, ax:110, ay:50, fx:0.00022, fy:0.00045, px:2.2,  py:2.8, ra:14, warn:true  },
+    { sz:60,  bx:20, by:55, ax:70,  ay:80, fx:0.00040, fy:0.00032, px:3.4,  py:0.9, ra:8,  warn:false },
+    { sz:76,  bx:70, by:50, ax:95,  ay:65, fx:0.00030, fy:0.00042, px:0.7,  py:3.6, ra:11, warn:false },
+  ];
+ 
+  const floaties = configs.map(cfg => {
+    const el = document.createElement('div');
+    el.className = 'floatie';
+    el.style.cssText = `width:${cfg.sz}px;height:${cfg.sz}px;`;
+ 
+    const img = document.createElement('img');
+    img.src = 'Image.jpg';
+    img.alt = 'Aunty Cupcake — avoid this!';
+    img.draggable = false;
+    el.appendChild(img);
+ 
+    if (cfg.warn) {
+      const w = document.createElement('div');
+      w.className = 'warn-tag';
+      w.textContent = "⚠ Don't get this!";
+      el.appendChild(w);
+    }
+ 
+    document.body.appendChild(el);
+    return { el, ...cfg };
+  });
+ 
+  function tick(t) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    for (const f of floaties) {
+      const x = (f.bx / 100) * vw  + Math.sin(t * f.fx + f.px) * f.ax;
+      const y = (f.by / 100) * vh  + Math.sin(t * f.fy + f.py) * f.ay;
+      const r = Math.sin(t * f.fx * 0.6 + f.px) * f.ra;
+      // clamp so they don't go fully off-screen
+      const cx = Math.max(10, Math.min(vw  - f.sz - 10, x));
+      const cy = Math.max(10, Math.min(vh  - f.sz - 30, y));
+      f.el.style.left      = cx + 'px';
+      f.el.style.top       = cy + 'px';
+      f.el.style.transform = `rotate(${r}deg)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+ 
+</body>
+</html>
